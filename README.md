@@ -4,14 +4,14 @@ A behaviorally and affectively adaptive reading interface that tracks how you re
 
 ## What it does
 
-Most reading apps treat every session identically. ReadShift observes how you're actually reading — scroll velocity, paragraph dwell time, re-read patterns — and adapts the interface in real time to support better comprehension.
+Most reading apps treat every session identically. ReadShift observes how you're actually reading - scroll velocity, paragraph dwell time, re-read patterns - and adapts the interface in real time to support better comprehension.
 
 **Before you read:** A lightweight sharpness check-in captures your affective state. Low sharpness automatically enables focused mode.
 
 **While you read:** Passive behavioral signals drive three adaptive interface states:
-- **Default** — clean reading environment, warm off-white background
-- **Focused mode** — wider column, larger text, cream background. Triggered by struggle signals.
-- **Skimming mode** — tighter layout, section summary prompt. Triggered by fast scroll velocity.
+- **Default** - clean reading environment, warm off-white background
+- **Focused mode** - wider column, larger text, cream background. Triggered by struggle signals.
+- **Skimming mode** - tighter layout, section summary prompt. Triggered by fast scroll velocity.
 
 **After you read:** A post-read reflection card captures session quality. Behavioral data is aggregated into an insight dashboard showing paragraph-level engagement, best reading times, and re-read patterns.
 
@@ -19,11 +19,11 @@ Most reading apps treat every session identically. ReadShift observes how you're
 
 ReadShift is grounded in five academic papers:
 
-- **Li et al. (2010)** — Stage-based model of personal informatics. ReadShift is designed holistically across all five stages: preparation, collection, integration, reflection, and action.
-- **Mills et al. (2020)** — Eye-Mind Reader. Demonstrated that real-time behavioral detection during reading improves long-term comprehension. ReadShift implements a scalable, hardware-free approximation using browser-native APIs.
-- **McNamara et al. (2022)** — iSTART intelligent tutoring system. Introduced the concept of stealth assessment — evaluating comprehension through behavioral signals without interrupting the learning experience.
-- **Picard (1997)** — Affective Computing. Foundational argument that emotional state is not peripheral to cognition but central to it.
-- **Tati (2025)** — Digital reading engagement. Qualitative evidence that fatigue, emotional state, and environmental factors materially affect reading comprehension.
+- **Li et al. (2010)** - Stage-based model of personal informatics. ReadShift is designed holistically across all five stages: preparation, collection, integration, reflection, and action.
+- **Mills et al. (2020)** - Eye-Mind Reader. Demonstrated that real-time behavioral detection during reading improves long-term comprehension. ReadShift implements a scalable, hardware-free approximation using browser-native APIs.
+- **McNamara et al. (2022)** - iSTART intelligent tutoring system. Introduced the concept of stealth assessment - evaluating comprehension through behavioral signals without interrupting the learning experience.
+- **Picard (1997)** - Affective Computing. Foundational argument that emotional state is not peripheral to cognition but central to it.
+- **Tati (2025)** - Digital reading engagement. Qualitative evidence that fatigue, emotional state, and environmental factors materially affect reading comprehension.
 
 ## Tech stack
 
@@ -41,11 +41,11 @@ ReadShift is grounded in five academic papers:
 - @mozilla/readability (article parsing)
 
 ## Database schema
-users                 — authentication
-articles              — imported article content + paragraph data
-reading_sessions      — per-session data including pre-read sharpness
-behavioral_events     — scroll velocity, dwell time, re-read events
-comprehension_scores  — post-read question results
+users                 - authentication
+articles              - imported article content + paragraph data
+reading_sessions      - per-session data including pre-read sharpness
+behavioral_events     - scroll velocity, dwell time, re-read events
+comprehension_scores  - post-read question results
 
 ## Behavioral signals tracked
 
@@ -63,20 +63,20 @@ comprehension_scores  — post-read question results
 - Node.js 20+
 - PostgreSQL 16+
 
-**1 — Clone the repository**
+**1 - Clone the repository**
 ```bash
 git clone https://github.com/yourusername/readshift.git
 cd readshift
 ```
 
-**2 — Install dependencies**
+**2 - Install dependencies**
 ```bash
 npm install
 cd client && npm install
 cd ../server && npm install
 ```
 
-**3 — Set up the database**
+**3 - Set up the database**
 ```bash
 psql -U postgres
 CREATE DATABASE readshift;
@@ -130,7 +130,7 @@ CREATE TABLE comprehension_scores (
 );
 ```
 
-**4 — Configure environment variables**
+**4 - Configure environment variables**
 
 Create `server/.env`:
 
@@ -138,7 +138,7 @@ PORT=5000
 DATABASE_URL=postgresql://postgres:yourpassword@localhost:5432/readshift
 JWT_SECRET=your_jwt_secret_here
 
-**5 — Run the app**
+**5 - Run the app**
 ```bash
 cd ..
 npm run dev
@@ -152,9 +152,9 @@ Backend runs on http://localhost:5000
 readshift/
 ├── client/
 │   ├── src/
-│   │   ├── api/          — axios instance with JWT interceptor
-│   │   ├── components/   — ProtectedRoute
-│   │   ├── hooks/        — behavioral tracking hooks
+│   │   ├── api/          - axios instance with JWT interceptor
+│   │   ├── components/   - ProtectedRoute
+│   │   ├── hooks/        - behavioral tracking hooks
 │   │   │   ├── useEventLogger.js
 │   │   │   ├── useParagraphTracker.js
 │   │   │   ├── useRereadDetector.js
@@ -166,23 +166,23 @@ readshift/
 │   │   │   ├── Reader.jsx
 │   │   │   ├── Dashboard.jsx
 │   │   │   └── Heatmap.jsx
-│   │   └── store/        — Zustand auth store
+│   │   └── store/        - Zustand auth store
 │   └── package.json
 ├── server/
-│   ├── middleware/       — JWT authentication
+│   ├── middleware/       - JWT authentication
 │   ├── routes/
-│   │   ├── auth.js       — register + login
-│   │   ├── articles.js   — import + fetch articles
-│   │   ├── sessions.js   — create + end reading sessions
-│   │   ├── events.js     — batch behavioral event logging
-│   │   └── insights.js   — dashboard aggregation + heatmap data
-│   ├── db.js             — PostgreSQL connection pool
-│   └── index.js          — Express app entry point
-└── package.json          — runs both servers with npm run dev
+│   │   ├── auth.js       - register + login
+│   │   ├── articles.js   - import + fetch articles
+│   │   ├── sessions.js   - create + end reading sessions
+│   │   ├── events.js     - batch behavioral event logging
+│   │   └── insights.js   - dashboard aggregation + heatmap data
+│   ├── db.js             - PostgreSQL connection pool
+│   └── index.js          - Express app entry point
+└── package.json          - runs both servers with npm run dev
 
 ## HCI research contribution
 
-ReadShift addresses a gap identified by Mills et al. (2020): existing adaptive reading systems require laboratory-grade eye-tracking hardware that limits real-world deployment. ReadShift achieves similar goals using browser-native APIs — the Intersection Observer API for paragraph dwell time and scroll event listeners for velocity detection — making adaptive reading intervention accessible without specialist equipment.
+ReadShift addresses a gap identified by Mills et al. (2020): existing adaptive reading systems require laboratory-grade eye-tracking hardware that limits real-world deployment. ReadShift achieves similar goals using browser-native APIs - the Intersection Observer API for paragraph dwell time and scroll event listeners for velocity detection - making adaptive reading intervention accessible without specialist equipment.
 
 The paragraph heatmap visualisation surfaces what Li et al. (2010) call the reflection stage of personal informatics: giving users a concrete, actionable view of their own reading behavior that they cannot perceive through self-reflection alone.
 
@@ -194,10 +194,10 @@ ReadShift collects sensitive behavioral data. Key design decisions made in respo
 - Users can export or delete all their data at any time
 - JWT tokens expire after 7 days
 - No behavioral data is shared with third parties
-- The pre-read sharpness check-in is optional — users can skip it
+- The pre-read sharpness check-in is optional - users can skip it
 
 ## Author
 
 Tanisi Das
 Computer Science Honours, Carleton University
-HCI Portfolio Project — 2026
+HCI Portfolio Project - 2026
