@@ -1,6 +1,6 @@
 # ReadShift
 
-A behaviorally and affectively adaptive reading interface that tracks how you read — not just what you read.
+A behaviorally and affectively adaptive reading interface that tracks how you read and not just what you read.
 
 ## What it does
 
